@@ -79,6 +79,16 @@ from w3 only.
   costs no ladder change beyond the MSG rung itself.
 - Port 2 replaces the octal node with a full IP address;
   command, size, local/remote addresses, and gating stay.
+  First pivot (worked example): `MG24:1` → `MG24:0` — the
+  odd single DH+ element (words 56–111) becomes the
+  destination-address half of the even pair 0/1; the message
+  half is new words 0–55. The rung operand becomes `MG24:0`,
+  not a word offset, and a timer-gated MSG (T4:191/DN) needs
+  no status-bit remap.
+  The gating contact does not stay verbatim: integer word 0
+  puts EN/ST/DN/ER on bits 15/14/13/12, MG word 0 on
+  bits 7/6/5/4 — remap `XIO <N>:<base>/15` to
+  `XIO MG<file>:<even>/7` on conversion.
   A DH+ peer still needs a 5/80E or a DH+→Ethernet bridge
   with an IP before its MSGs can move — move one peer at a time.
 

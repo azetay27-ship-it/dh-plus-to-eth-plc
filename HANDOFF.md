@@ -23,7 +23,7 @@
   - G1/G2 beyond "Conveyor first" (plant-wide PLC count/models, conveyor catalog/firmware), RSLogix 5 version, .RSS paths + restore test, DH+ station/baud + node list, MSG/HMI list, subnet/IP range — evidence list in `docs/01-baseline-inventory.md` §6.
 
 ## 3. Immediate Next Steps (In Order)
-1. Continue the MSG dive from #1 (N12:220, done — Typed Read, N12:230 ← B3:18, station 7, 1A, XIO /15 gate): next #2 N12:231 (N12:240 ← N7:0), then the rest in `docs/07-msg-map.md` order. Conversion rule for all: MG even pairs, port 2, EN gate remaps bit 15 → MG word 0 bit 7.
+1. MSG pivot done on paper: `MG24:1` → `MG24:0` (even pair 0/1, port 2, Typed Read 9, `N10:401` ← `N11:301`, T4:191/DN unchanged) and full proposed re-allocation of all 10 MSGs into MG24 pairs 0–19 — `docs/11-rslinx-configuration.md` §1–§2. RSLinx design also in `docs/11`: new `AB_ETHIP-1` EtherNet/IP driver for 5/80E Ch. 2, DH+ driver retained until last MSG moves. Next: bench-verify `MG24:0` (needs COMTEA peer IP), then continue the MSG dive from #2 `N12:231` (`N12:240` ← `N7:0`) in `docs/07-msg-map.md` order. Conversion rule for all: MG even pairs, port 2, EN gate remaps bit 15 → MG word 0 bit 7.
 2. Physical/live confirmation (Phases 2–3, 5–6 of `docs/02`): PLC plate, racks 12/14/20/2, SW1 station/baud on 1A/2A, factory-PC RSWho list, HMI vendor/model/comms path, station 7 type, station 011 identity, reserve one IP per 5/80E.
 3. Resolve File 12 DRY_PID call mechanism (no `JSR 12` in export) and File 10 dryer sequence (Hebrew comments garbled in export).
 4. Confirm exact downtime date/time and write rollback stop criteria in `subprojects/conveyor/RUNBOOK.md` before the window; bench-download the converted project to a 5/80E first.
@@ -42,6 +42,7 @@
 | `/home/aeize/Obsidian/NILIT/01-Projects/dh-plus-to-eth-plc.md` | Obsidian Brain hub note |
 
 ## 6. Recent Session Log
+- **2026-12-29:** MSG pivot recorded on paper: `MG24:1` → `MG24:0` (even pair 0/1, port 2) as template; all 10 MSGs re-allocated into MG24 pairs 0–19 (PROPOSED, MSG-map order), plus RSLinx design — new `AB_ETHIP-1` EtherNet/IP driver for 5/80E Ch. 2, DH+ driver retained until last MSG moves — in `docs/11-rslinx-configuration.md`. No factory-PC changes yet; subnet/IP, peer IPs, and existing driver names still `UNKNOWN`.
 - **2026-12-29:** Initialized project from `nilit-workflow-template`.
 - **2026-12-29:** Mission defined in `docs/00-MISSION.md` (user: PLC-5/DH+ Poly system → purchased 5/80E to Ethernet). No `roast-me` skill exists in the installed set; applied roast-me style manually. Key correction recorded: 5/80E adds Ethernet, retains DH+ — DH+ removal is per-node decision, not automatic.
 - **2026-12-29:** Pilot answers recorded (all `STATED`, unverified): Conveyor first; PLC-to-PLC MSG + HMI only; conveyor PLC needs no DH+ connections, field connections stay; RSLinx + live data + backups on factory PC; switch up/configured, unmanaged; owner = user, first window in one week (≈2027-01-05, exact TBD), factory manager calls rollback. Baseline instantiated in `docs/01-baseline-inventory.md`.
