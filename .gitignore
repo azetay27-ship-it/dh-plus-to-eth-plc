@@ -1,0 +1,46 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+!docs/*secret*
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Python / Node / Build / Cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+build/
+*.log
+*.tmp
+*.bak
+
+# Hermes / git worktrees
+.worktrees/
+
+# Large generated outputs / captures in artifacts (keep structure & manifests)
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/README.md
+!artifacts/*.sha256*
+subprojects/*/artifacts/*
+!subprojects/*/artifacts/.gitkeep
+!subprojects/*/artifacts/*.sha256*

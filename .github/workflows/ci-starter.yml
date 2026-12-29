@@ -1,0 +1,31 @@
+# Universal CI starter — runs only on manual dispatch until you enable push/PR triggers.
+# Adapt the steps below for your project's stack (Python, Node, PowerShell, docs lint, etc.).
+name: Checks
+
+on:
+  workflow_dispatch:
+  # Uncomment when ready to enforce on push/PR:
+  # push:
+  #   branches: [main]
+  # pull_request:
+  #   branches: [main]
+
+jobs:
+  sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check required project docs exist
+        run: |
+          for f in README.md AGENTS.md HANDOFF.md RUNBOOK.md DECISIONS.md; do
+            test -f "$f" || { echo "Missing $f"; exit 1; }
+          done
+
+      - name: Guard against accidental secret files
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.[^e])|\.(pem|key|p12|pfx)$'; then
+            echo "ERROR: Potential secret file tracked in git!"
+            exit 1
+          fi

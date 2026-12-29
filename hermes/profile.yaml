@@ -1,0 +1,6 @@
+# Optional Hermes Profile stub for dh-plus-to-eth-plc
+# To turn this into a standalone Hermes profile:
+#   mkdir -p ~/.hermes/profiles/dh-plus-to-eth-plc
+#   cp hermes/profile.yaml hermes/SOUL.md ~/.hermes/profiles/dh-plus-to-eth-plc/
+description: "Nilit project workspace profile for Migration from DH+ to Ethernet PLC (dh-plus-to-eth-plc)."
+description_auto: false
